@@ -52,8 +52,7 @@ resource "aws_ecs_task_definition" "vd2img_auth_app" {
   ])
 }
 
-# --- Load Balancer Resources ---
-
+# Load Balancer
 resource "aws_lb" "main" {
   name               = "alb-vd2img-auth"
   internal           = false
@@ -70,7 +69,7 @@ resource "aws_lb_target_group" "main" {
   target_type = "ip" # Obrigatório para Fargate 
 
   health_check {
-    path                = "/health" # Ajuste para seu endpoint de health check
+    path                = "/health"
     port                = 3000
     healthy_threshold   = 3
     unhealthy_threshold = 3
@@ -91,8 +90,7 @@ resource "aws_lb_listener" "http" {
   }
 }
 
-# --- ECS Service (Atualizado) ---
-
+# ECS Service
 resource "aws_ecs_service" "main" {
   name            = "ecs_service_vd2img_auth"
   cluster         = aws_ecs_cluster.main.id
@@ -109,7 +107,7 @@ resource "aws_ecs_service" "main" {
 
   network_configuration {
     subnets          = data.aws_subnets.default.ids
-    assign_public_ip = true # Mantido como true para baixar a imagem do Docker Hub no Lab 
+    assign_public_ip = true
     security_groups  = [aws_security_group.ecs_sg.id]
   }
 

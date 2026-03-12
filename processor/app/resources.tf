@@ -11,12 +11,12 @@ terraform {
   }
 }
 
-# 1. Cluster ECS
+# Cluster ECS
 resource "aws_ecs_cluster" "video_cluster" {
   name = "video-processing-cluster"
 }
 
-# 2. Definição da Task (Blueprint do Container)
+# Definição da Task
 resource "aws_ecs_task_definition" "video_task" {
   family                   = "video-worker"
   network_mode             = "awsvpc"
@@ -33,14 +33,7 @@ resource "aws_ecs_task_definition" "video_task" {
       { name = "SQS_QUEUE_URL", value = var.sqs_queue_url },
       { name = "S3_BUCKET", value = var.s3_bucket },
       { name = "POSTGRES_URL", value = var.postgres_url },
-      { name = "SNS_TOPIC_ARN", value = var.sns_topic_arn },
-      { name = "AWS_ACCESS_KEY_ID", value = "ASIA5JI55OGCQXJX5UNQ" },
-      { name = "AWS_SECRET_ACCESS_KEY", value = "zkVPzhHBxQFsOLCxqUgQAmGILjrVPj5/ceUXA856" },
-      { name = "AWS_SESSION_TOKEN", value = "IQoJb3JpZ2luX2VjEJ///////////wEaCXVzLXdlc3QtMiJGMEQCIHuiXA6oqLxa/NpXnttx9QKXAbP8MjhAPES3pXoqzr4iAiAh69wvfVGN3JXzEtv+utNTuEwC5/0iKyK98XEETeWhWCq3AghoEAAaDDkxMzI4MDE2ODMyNSIMOUanvRnkwqDdUGJsKpQCLLQjbl/jNtVBUAW59r03nGIj+1G91OGD5shaGl/IzbVpaKAtKwbRQ+uZSd3uUhkc35cHIq8/ABSQa3FVYmCchox5kmg8tTGDSP8x2O2SZbiaikXXtTEtsg7FASWrtrNjtlmcvWMdOXBZ4dAmcUWX5eAVTCAzNc8duXQFBmnOscvvRrlWvjWVL3iLZHXoCK4G8HhDbGWJAPuJp6TGaGBPiBfrsla/GKLwZH6S646SBC5NdxY/IjodBKT3wMbaRPcd8njtrI2QfkPVom9QFy4+DKjJ/0Sq5Rvzr5PArJJytoCzf6cjjpqz4U2mVuQu6T4G4q5jiT6rtpN66noZvW04zipOOGKCmoZPYv70w5N7+z/I4qoPMJjXx80GOp4BNC7Ik8bRDUK+Z4ozF/P7momqg0uo0TiJtqG/ep2VviHOkEDwwU69R+LqlfS1jNm9tsopJdhO5RXxeB/80Vpp6NngiKzOUicPK5TgY3HFraYsydPZYQT/IxE6fBxZdDGOtHIeL2S7y4WSJ/il1RtuORWRhizPX2yP9Pxhd58X7aPhih3MTWrJVhHqlgHi3G9oPc4zPZjACxUOa4r66EM=" },
-
-      { name = "DB_CLUSTER_ARN", value = "arn:aws:rds:us-east-1:913280168325:db:terraform-20260307211128196700000001" },
-      { name = "DB_SECRET_ARN", value = "arn:aws:secretsmanager:us-east-1:913280168325:secret:vd2img/prod/uploader-AEZQg9" },
-      { name = "DB_NAME", value = "vd2img_uploader" }
+      { name = "SNS_TOPIC_ARN", value = var.sns_topic_arn }
     ]
     logConfiguration = {
       logDriver = "awslogs"
@@ -54,7 +47,7 @@ resource "aws_ecs_task_definition" "video_task" {
   }])
 }
 
-# 3. ECS Service (Mantém o worker rodando e reagindo aos eventos)
+# ECS Service (Mantém o worker rodando e reagindo aos eventos)
 resource "aws_ecs_service" "video_service" {
   name            = "video-service"
   cluster         = aws_ecs_cluster.video_cluster.id
@@ -69,7 +62,7 @@ resource "aws_ecs_service" "video_service" {
   }
 }
 
-#Auto scaling baseado na fila SQS
+# Auto scaling baseado na fila SQS
 resource "aws_appautoscaling_target" "ecs_target" {
   max_capacity       = 5
   min_capacity       = 1

@@ -9,33 +9,41 @@ variable "postgres_url" {
 }
 
 variable "aws_region" {
-  default = "us-east-1"
+  description = "AWS Region"
+  default     = "us-east-1"
 }
 
 variable "aws_access_key_id" {
-  default = ""
+  description = "AWS Access Key ID"
+  default     = ""
 }
 
 variable "aws_secret_access_key" {
-  default = ""
+  description = "AWS Secret Access Key"
+  default     = ""
 }
 
 variable "aws_session_token" {
-  default = ""
+  description = "AWS Session Token"
+  default     = ""
 }
 
 variable "s3_bucket_name" {
-  default = ""
+  description = "S3 bucket name"
+  default     = ""
 }
 
 variable "sqs_queue_url" {
-  default = ""
+  description = "SQS Queue URL"
+  default     = ""
 }
 
 variable "auth_service_url" {
-  default = ""
+  description = "Auth service URL"
+  default     = ""
 }
 
 variable "auth_validate_endpoint" {
-  default = "/auth/validate"
+  description = "Auth service - validate endpoint"
+  default     = "/auth/validate"
 }

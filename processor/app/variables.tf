@@ -4,21 +4,26 @@ variable "dh_image" {
 }
 
 variable "s3_bucket" {
-  default = ""
+  description = "S3 bucket name"
+  default     = ""
 }
 
 variable "sqs_queue_url" {
-  default = ""
+  description = "SQS Queue URL"
+  default     = ""
 }
 
 variable "postgres_url" { 
-  default = "" 
+  description = "Postgres RDS URL"
+  default     = "" 
 }
 
 variable "sns_topic_arn" {
-  default = ""
+  description = "SNS Topic ARN"
+  default     = ""
 }
 
 variable "sqs_queue_name" {
-  default = ""
+  description = "SQS Queue Name"
+  default     = ""
 }

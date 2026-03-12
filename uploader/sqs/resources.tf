@@ -11,14 +11,14 @@ terraform {
   }
 }
 
-# 1. Fila de Mensagens Mortas (DLQ) FIFO
+# Fila de Mensagens Mortas (DLQ) FIFO
 resource "aws_sqs_queue" "video_dlq_fifo" {
   name                        = "video-processing-dlq.fifo"
   fifo_queue                  = true
   content_based_deduplication = true
 }
 
-# 2. Fila Principal FIFO
+# Fila Principal FIFO
 resource "aws_sqs_queue" "video_queue_fifo" {
   name                        = "video-processing-queue.fifo"
   fifo_queue                  = true
