@@ -1,3 +1,16 @@
+provider "aws" {
+  region = "us-east-1" 
+}
+
+terraform {
+  backend "s3" {
+    bucket  = "terraformstate-vd2img"
+    key     = "infra/prod/vd2img_uploader/sqs/terraform.tfstate"
+    region  = "us-east-1"
+    encrypt = true
+  }
+}
+
 # 1. Fila de Mensagens Mortas (DLQ) FIFO
 resource "aws_sqs_queue" "video_dlq_fifo" {
   name                        = "video-processing-dlq.fifo"

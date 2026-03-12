@@ -59,18 +59,18 @@ resource "aws_lb" "main" {
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
-  subnets            = data.aws_subnets.default.ids # Usa as subnets default [cite: 5, 7]
+  subnets            = data.aws_subnets.default.ids
 }
 
 resource "aws_lb_target_group" "main" {
   name        = "tg-vd2img-auth"
-  port        = 3000 # Porta do container [cite: 3]
+  port        = 3000 # Porta do container
   protocol    = "HTTP"
   vpc_id      = data.aws_vpc.default.id
   target_type = "ip" # Obrigatório para Fargate 
 
   health_check {
-    path                = "/" # Ajuste para seu endpoint de health check
+    path                = "/health" # Ajuste para seu endpoint de health check
     port                = 3000
     healthy_threshold   = 3
     unhealthy_threshold = 3
@@ -103,7 +103,7 @@ resource "aws_ecs_service" "main" {
   # Vincula o serviço ao Target Group do Load Balancer
   load_balancer {
     target_group_arn = aws_lb_target_group.main.arn
-    container_name   = "vd2img_auth_container" # Deve ser igual ao nome no container_definitions [cite: 3]
+    container_name   = "vd2img_auth_container" # Deve ser igual ao nome no container_definitions
     container_port   = 3000
   }
 
