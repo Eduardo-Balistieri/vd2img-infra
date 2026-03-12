@@ -1,6 +1,6 @@
 # vd2img-infra
 
-Infraestrutura em **Terraform** para, gerenciando serviços de autenticação, processamento de vídeos e upload.
+Infraestrutura em **Terraform**, gerenciando serviços de autenticação, processamento de vídeos e upload.
 
 ## Estrutura
 
