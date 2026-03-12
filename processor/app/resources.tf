@@ -33,7 +33,10 @@ resource "aws_ecs_task_definition" "video_task" {
       { name = "SQS_QUEUE_URL", value = var.sqs_queue_url },
       { name = "S3_BUCKET", value = var.s3_bucket },
       { name = "POSTGRES_URL", value = var.postgres_url },
-      { name = "SNS_TOPIC_ARN", value = var.sns_topic_arn }
+      { name = "SNS_TOPIC_ARN", value = var.sns_topic_arn },
+      { name = "AWS_ACCESS_KEY_ID", value = var.aws_access_key_id },
+      { name = "AWS_SECRET_ACCESS_KEY", value = var.aws_secret_access_key },
+      { name = "AWS_SESSION_TOKEN", value = var.aws_session_token }
     ]
     logConfiguration = {
       logDriver = "awslogs"

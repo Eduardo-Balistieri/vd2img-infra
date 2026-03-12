@@ -27,3 +27,18 @@ variable "sqs_queue_name" {
   description = "SQS Queue Name"
   default     = ""
 }
+
+variable "aws_access_key_id" {
+  description = "AWS Access Key ID"
+  default     = ""
+}
+
+variable "aws_secret_access_key" {
+  description = "AWS Secret Access Key"
+  default     = ""
+}
+
+variable "aws_session_token" {
+  description = "AWS Session Token"
+  default     = ""
+}
